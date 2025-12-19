@@ -68,7 +68,7 @@ class _SeekBarState extends State<SeekBar> {
                       .firstMatch("$_remaining")
                       ?.group(1) ??
                   '$_remaining',
-              style: Theme.of(context).textTheme.caption),
+              style: Theme.of(context).textTheme.labelSmall),
         ),
       ],
     );
@@ -115,20 +115,28 @@ class LoggingAudioHandler extends CompositeAudioHandler {
   }
 
   @override
-  Future<void> prepareFromMediaId(String mediaId,
-      [Map<String, dynamic>? extras]) {
+  Future<void> prepareFromMediaId(
+    String mediaId, [
+    Map<String, dynamic>? extras,
+  ]) {
     _log('prepareFromMediaId($mediaId, $extras)');
     return super.prepareFromMediaId(mediaId, extras);
   }
 
   @override
-  Future<void> prepareFromSearch(String query, [Map<String, dynamic>? extras]) {
+  Future<void> prepareFromSearch(
+    String query, [
+    Map<String, dynamic>? extras,
+  ]) {
     _log('prepareFromSearch($query, $extras)');
     return super.prepareFromSearch(query, extras);
   }
 
   @override
-  Future<void> prepareFromUri(Uri uri, [Map<String, dynamic>? extras]) {
+  Future<void> prepareFromUri(
+    Uri uri, [
+    Map<String, dynamic>? extras,
+  ]) {
     _log('prepareFromSearch($uri, $extras)');
     return super.prepareFromUri(uri, extras);
   }
